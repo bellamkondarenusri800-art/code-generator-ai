@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeGen AI – Turn Your Ideas Into Code</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="nav"><a class="logo" href="#home" data-go="home">&lt;/&gt; CodeGen <b>AI</b></a>
+<button id="burger" aria-label="Menu">☰</button>
+<div class="links" id="links"><a href="#home" data-go="home">Home</a><a href="#features" data-go="features">Features</a>
+<a href="#generate" data-go="generate">Generate Code</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a></div>
+<div class="right"><button class="ic" id="theme" title="Toggle theme">🌙</button>
+<button class="btn ghost" id="dashBtn" hidden>Dashboard</button><button class="btn" id="authBtn">Login</button></div></nav>
+
+<main id="v-home">
+<section id="home" class="hero"><div><span class="pill">✦ Powered by AI</span>
+<h1>Turn Your Ideas Into <span class="grad">Code With AI</span></h1>
+<p class="sub">Generate clean, efficient, and ready-to-use code in seconds.</p>
+<div class="cta"><button class="btn glow" data-go="generate">Get Started</button><button class="btn ghost" data-go="features">Explore Features</button></div></div>
+<div class="win float"><div class="dots"><i></i><i></i><i></i><span>app.py</span></div>
+<pre><span class="c"># prompt: build a REST API for todos</span>
+<span class="k">from</span> flask <span class="k">import</span> Flask, jsonify
+app = Flask(__name__)
+todos = []
+
+<span class="k">@app.get</span>(<span class="s">"/todos"</span>)
+<span class="k">def</span> <span class="f">list_todos</span>():
+    <span class="k">return</span> jsonify(todos)<span class="cur">▍</span></pre></div></section>
+
+<section id="features"><h2>AI Features</h2><p class="sub c2">Everything you need to write, fix and ship code faster. Click a card to try it.</p><div class="grid" id="featGrid"></div></section>
+
+<section id="generate"><h2>Generate Code</h2>
+<div class="gen"><div class="panel"><div class="tabs" id="tabs"></div>
+<label id="plabel">Describe what you want</label><textarea id="prompt" rows="9" maxlength="8000"></textarea>
+<div class="row"><div><label id="llabel">Language</label><select id="lang"></select></div>
+<div id="tgtWrap" hidden><label>Convert to</label><select id="target"></select></div></div>
+<div class="row"><button class="btn glow" id="genBtn">⚡ Generate Code</button><button class="btn ghost" id="clearBtn">Clear</button></div></div>
+<div class="panel editor"><div class="bar"><div class="dots"><i></i><i></i><i></i><span id="fname">output</span></div>
+<div><button class="btn sm ghost" id="copyBtn">Copy Code</button> <button class="btn sm ghost" id="dlBtn">Download Code</button></div></div>
+<div class="out" id="out"><p class="empty">Your generated code will appear here.</p></div>
+<div class="loader" id="loader" hidden><div class="spin"></div><p>AI is writing your code…</p></div></div></div></section>
+
+<section id="about"><h2>About</h2><p class="sub c2">CodeGen AI is a developer tool that turns plain-English requirements into working code. Prompts are sent to a secure Node.js backend that calls the AI API, so keys never reach your browser. Every result is saved to your history in MongoDB.</p></section>
+<section id="contact"><h2>Contact</h2><div class="panel narrow"><input id="cName" placeholder="Your name"><input id="cMail" placeholder="Email"><textarea id="cMsg" rows="4" placeholder="Message"></textarea><button class="btn glow" id="cSend">Send Message</button></div></section>
+<footer>© 2026 CodeGen AI · Built for developers</footer></main>
+
+<main id="v-dash" hidden><h2>Dashboard</h2>
+<div class="stats" id="stats"></div>
+<div class="dgrid"><div class="panel"><div class="row sp"><h3>Generation History</h3><input id="search" placeholder="🔍 Search history…"></div><div id="hist"></div></div>
+<div><div class="panel"><h3>User Profile</h3><div id="profile"></div><button class="btn ghost" id="logoutBtn">Logout</button></div>
+<div class="panel"><h3>★ Favorite Snippets</h3><div id="favs"></div></div>
+<div class="panel"><h3>Recent Projects</h3><div id="recent"></div></div></div></div></main>
+
+<div class="modal" id="modal" hidden><div class="panel box"><button class="x" id="xBtn">✕</button><h3 id="mTitle">Login</h3>
+<input id="aName" placeholder="Full name" hidden><input id="aMail" placeholder="Email" type="email"><input id="aPass" placeholder="Password" type="password">
+<button class="btn glow" id="aSubmit">Login</button><p class="swap">or <a href="#" id="aSwap">create an account</a></p></div></div>
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script><script src="app.js"></script></body></html>
